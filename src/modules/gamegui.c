@@ -14,7 +14,6 @@ typedef struct UnkPlyrExports_s {
     s32 unk28;
 } UnkPlyrExports;
 
-
 void func_gamegui_004000A8(void);
 void func_gamegui_004000B0(void);
 void func_gamegui_00400194(GuiMenu *menu);
@@ -53,8 +52,6 @@ void func_gamegui_00402358(s32 arg0);
 u8 func_gamegui_004023B0(void);
 void func_gamegui_004023BC(void *arg0);
 void __entrypoint_func_gamegui_400000(GameGui_Exports *exports);
-
-
 
 // .bss
 s32 B_gamegui_00402C60[2]; // unreferenced padding
@@ -128,222 +125,33 @@ void func_gamegui_00400194(GuiMenu *menu) {
     gUvGuiExports->uvGuiSetMenuOptionName(menuOption, "race");
     gUvGuiExports->uvGuiAddMenuOption(menu, menuOption);
     gMiscExports->miscCreateGuiSlider(menuOption, "num players", 0x12, 1.0f, 4.0f,
-                                     &gGameSettings->numPlayers, &slider);
-    gMiscExports->miscCreateGuiSlider(menuOption, "ai", 0x12, 0.0f, 7.0f,
-                                     &gGameSettings->numAiCars, &slider);
+                                      &gGameSettings->numPlayers, &slider);
+    gMiscExports->miscCreateGuiSlider(menuOption, "ai", 0x12, 0.0f, 7.0f, &gGameSettings->numAiCars,
+                                      &slider);
     gMiscExports->miscCreateGuiSlider(menuOption, "ai record", 0x12, 0.0f, 1.0f,
-                                     &gGameSettings->dbgRaceAiRecord, &slider);
+                                      &gGameSettings->dbgRaceAiRecord, &slider);
     gMiscExports->miscCreateGuiSlider(menuOption, "steer assist", 0x12, 0.0f, 1.0f,
-                                     &gGameSettings->dbgSteerAssist, &slider);
+                                      &gGameSettings->dbgSteerAssist, &slider);
     gMiscExports->func_misc_00403BEC(menuOption, "* play *", func_gamegui_00401E24);
     gMiscExports->func_misc_00403BEC(menuOption, "* battle *", func_gamegui_00401E50);
 }
-
-// .rodata
-
-// TODO: Need to figure out how to migrate these...
-static const char D_gamegui_004024B8[] = "DEFAULT";
-static const char D_gamegui_004024C0[] = "POINT";
-static const char D_gamegui_004024C8[] = "AVERAGE";
-static const char D_gamegui_004024D0[] = "BILERP";
-static const char D_gamegui_004024D8[] = "DEFAULT";
-static const char D_gamegui_004024E0[] = "NONE";
-static const char D_gamegui_004024E8[] = "PERSP";
-static const char D_gamegui_004024F0[] = "DEFAULT";
-static const char D_gamegui_004024F8[] = "CLAMP";
-static const char D_gamegui_00402500[] = "SHARPEN";
-static const char D_gamegui_00402508[] = "DETAIL";
-static const char D_gamegui_00402510[] = "DEFAULT";
-static const char D_gamegui_00402518[] = "TRILINEAR";
-static const char D_gamegui_00402524[] = "BILINEAR";
-static const char D_gamegui_00402530[] = "NONE";
-static const char D_gamegui_00402538[] = "60 Hz";
-static const char D_gamegui_00402540[] = "30 Hz";
-static const char D_gamegui_00402548[] = "20 Hz";
-static const char D_gamegui_00402550[] = "15 Hz";
-static const char D_gamegui_00402558[] = "12 Hz";
-static const char D_gamegui_00402560[] = "NONE";
-static const char D_gamegui_00402568[] = "FONTS";
-static const char D_gamegui_00402570[] = "RECTS";
-static const char D_gamegui_00402578[] = "BOTH";
-static const char D_gamegui_00402580[] = "dbg";
-
-static const char D_gamegui_00402584[] = "open cars";
-static const char D_gamegui_00402590[] = "open tracks";
-static const char D_gamegui_0040259C[] = "open mtracks";
-static const char D_gamegui_004025AC[] = "open tourns";
-static const char D_gamegui_004025B8[] = "play sfx";
-static const char D_gamegui_004025C4[] = "play midi";
-static const char D_gamegui_004025D0[] = "txtcount";
-static const char D_gamegui_004025DC[] = "NONE";
-static const char D_gamegui_004025E4[] = "PERF BRIEF";
-static const char D_gamegui_004025F0[] = "PERF FONT";
-static const char D_gamegui_004025FC[] = "PERF BARS";
-static const char D_gamegui_00402608[] = "PERF TIMES";
-static const char D_gamegui_00402614[] = "PERF BOTH";
-static const char D_gamegui_00402620[] = "PERF PRINTF";
-static const char D_gamegui_0040262C[] = "MEM DEBUG";
-static const char D_gamegui_00402638[] = "MEM VIEWER";
-static const char D_gamegui_00402644[] = "ZBUFFER";
-static const char D_gamegui_0040264C[] = "CHAN TIMES";
-static const char D_gamegui_00402658[] = "CULL DEBUG";
-static const char D_gamegui_00402664[] = "FREE MEM";
-static const char D_gamegui_00402670[] = "ANTIALIAS";
-static const char D_gamegui_0040267C[] = "SFX DEBUG";
-static const char D_gamegui_00402688[] = "SFX DEBUG2";
-static const char D_gamegui_00402694[] = "debug";
-static const char D_gamegui_0040269C[] = "NONE";
-static const char D_gamegui_004026A4[] = "HZ";
-static const char D_gamegui_004026A8[] = "ALL";
-static const char D_gamegui_004026AC[] = "frate disp";
-static const char D_gamegui_004026B8[] = "defaultmaterial";
-static const char D_gamegui_004026C8[] = "abort mode";
-static const char D_gamegui_004026D4[] = "plyr lead";
-static const char D_gamegui_004026E0[] = "dbg mx speed";
-static const char D_gamegui_004026F0[] = "hud";
-static const char D_gamegui_004026F4[] = "NONE";
-static const char D_gamegui_004026FC[] = "CUR CAR";
-static const char D_gamegui_00402704[] = "ALL CARS";
-static const char D_gamegui_00402710[] = "ai dbg";
-static const char D_gamegui_00402718[] = "NONE";
-static const char D_gamegui_00402720[] = "INT";
-static const char D_gamegui_00402724[] = "NON INT";
-static const char D_gamegui_0040272C[] = "profiling";
-static const char D_gamegui_00402738[] = "opts";
-static const char D_gamegui_00402740[] = "speed scale";
-static const char D_gamegui_0040274C[] = "mindt";
-static const char D_gamegui_00402754[] = "inf laps";
-static const char D_gamegui_00402760[] = "max txts";
-static const char D_gamegui_0040276C[] = "music";
-static const char D_gamegui_00402774[] = "sfx";
-static const char D_gamegui_00402778[] = "suspension";
-static const char D_gamegui_00402784[] = "NONE";
-static const char D_gamegui_0040278C[] = "TRANSPARENT";
-static const char D_gamegui_00402798[] = "OPAQUE";
-static const char D_gamegui_004027A0[] = "tile sort";
-static const char D_gamegui_004027AC[] = "replay";
-static const char D_gamegui_004027B4[] = "RECORDER OFF";
-static const char D_gamegui_004027C4[] = "RECORDER ON";
-static const char D_gamegui_004027D0[] = "recordintro";
-static const char D_gamegui_004027DC[] = "CAR CLASS C 1";
-static const char D_gamegui_004027EC[] = "CAR CLASS C 2";
-static const char D_gamegui_004027FC[] = "CAR CLASS C 3";
-static const char D_gamegui_0040280C[] = "CAR CLASS B 4";
-static const char D_gamegui_0040281C[] = "CAR CLASS B 5";
-static const char D_gamegui_0040282C[] = "CAR CLASS B 6";
-static const char D_gamegui_0040283C[] = "CAR CLASS A 7";
-static const char D_gamegui_0040284C[] = "CAR CLASS A 8";
-static const char D_gamegui_0040285C[] = "CAR CLASS A 9";
-static const char D_gamegui_0040286C[] = "CAR BONUS 10";
-static const char D_gamegui_0040287C[] = "CAR BONUS 11";
-static const char D_gamegui_0040288C[] = "BATTLE CAR";
-static const char D_gamegui_00402898[] = "car";
-static const char D_gamegui_0040289C[] = "shadow";
-static const char D_gamegui_004028A4[] = "loscheckoff";
-static const char D_gamegui_004028B0[] = "vel cam";
-static const char D_gamegui_004028B8[] = "drawingoff";
-static const char D_gamegui_004028C4[] = "glare";
-static const char D_gamegui_004028CC[] = "framerate";
-static const char D_gamegui_004028D8[] = "disp";
-static const char D_gamegui_004028E0[] = "masks";
-static const char D_gamegui_004028E8[] = "vi gamma";
-static const char D_gamegui_004028F4[] = "vi gamdith";
-static const char D_gamegui_00402900[] = "vi divot";
-static const char D_gamegui_0040290C[] = "vi dither";
-static const char D_gamegui_00402918[] = "antialias";
-static const char D_gamegui_00402924[] = "txtfilter";
-static const char D_gamegui_00402930[] = "txtpersp";
-static const char D_gamegui_0040293C[] = "txtdetail";
-static const char D_gamegui_00402948[] = "mipmap";
-static const char D_gamegui_00402950[] = "x scale";
-static const char D_gamegui_00402958[] = "y scale";
-static const char D_gamegui_00402960[] = "brightness";
-static const char D_gamegui_0040296C[] = "dsbl";
-static const char D_gamegui_00402974[] = "good framerate";
-static const char D_gamegui_00402984[] = "no midi";
-static const char D_gamegui_0040298C[] = "no sfx";
-static const char D_gamegui_00402994[] = "no snd";
-static const char D_gamegui_0040299C[] = "no particles";
-static const char D_gamegui_004029AC[] = "no dobjs";
-static const char D_gamegui_004029B8[] = "no fog";
-static const char D_gamegui_004029C0[] = "no envdraw";
-static const char D_gamegui_004029CC[] = "no sobjs";
-static const char D_gamegui_004029D8[] = "no tobjs";
-static const char D_gamegui_004029E4[] = "no transp";
-static const char D_gamegui_004029F0[] = "no skid";
-static const char D_gamegui_004029F8[] = "no rain";
-static const char D_gamegui_00402A00[] = "no brdr";
-static const char D_gamegui_00402A08[] = "no hud";
-static const char D_gamegui_00402A10[] = "no flag";
-static const char D_gamegui_00402A18[] = "tools";
-static const char D_gamegui_00402A20[] = "models";
-static const char D_gamegui_00402A28[] = "cars";
-static const char D_gamegui_00402A30[] = "ufo";
-static const char D_gamegui_00402A34[] = "intro";
-static const char D_gamegui_00402A3C[] = "demo";
-static const char D_gamegui_00402A44[] = "credits";
-static const char D_gamegui_00402A4C[] = "victory";
-static const char D_gamegui_00402A54[] = "taskedit";
-static const char D_gamegui_00402A60[] = "aiedit";
-static const char D_gamegui_00402A68[] = "texture view";
-static const char D_gamegui_00402A78[] = "color bars";
-static const char D_gamegui_00402A84[] = "selection";
-static const char D_gamegui_00402A90[] = "prof car";
 
 // .data
 s32 D_gamegui_00402AB0[1] = { 1 };
 s32 D_gamegui_00402AB4[2] = { 1, 0 };
 s32 D_gamegui_00402ABC[1] = { 0 };
 
-char *D_gamegui_00402AC0[] = { (char *) D_gamegui_004024B8, (char *) D_gamegui_004024C0,
-                               (char *) D_gamegui_004024C8, (char *) D_gamegui_004024D0 };
+char *sTextureFilterValuesLabel[] = { "DEFAULT", "POINT", "AVERAGE", "BILERP" };
 
-char *D_gamegui_00402AD0[] = { (char *) D_gamegui_004024D8, (char *) D_gamegui_004024E0,
-                               (char *) D_gamegui_004024E8 };
+char *sTexturePerspValuesLabel[] = { "DEFAULT", "NONE", "PERSP" };
 
-char *D_gamegui_00402ADC[] = { (char *) D_gamegui_004024F0, (char *) D_gamegui_004024F8,
-                               (char *) D_gamegui_00402500, (char *) D_gamegui_00402508 };
+char *sTextureDetailValuesLabel[] = { "DEFAULT", "CLAMP", "SHARPEN", "DETAIL" };
 
-char *D_gamegui_00402AEC[] = { (char *) D_gamegui_00402510, (char *) D_gamegui_00402518,
-                               (char *) D_gamegui_00402524, (char *) D_gamegui_00402530 };
+char *sMipmapValuesLabel[] = { "DEFAULT", "TRILINEAR", "BILINEAR", "NONE" };
 
-char *D_gamegui_00402AFC[] = { (char *) D_gamegui_00402538, (char *) D_gamegui_00402540,
-                               (char *) D_gamegui_00402548, (char *) D_gamegui_00402550,
-                               (char *) D_gamegui_00402558 };
+char *sFramerateValuesLabel[] = { "60 Hz", "30 Hz", "20 Hz", "15 Hz", "12 Hz" };
 
-char *D_gamegui_00402B10[] = { (char *) D_gamegui_00402560, (char *) D_gamegui_00402568,
-                               (char *) D_gamegui_00402570, (char *) D_gamegui_00402578 };
-
-char *D_gamegui_00402B20[] = { (char *) D_gamegui_004025DC, (char *) D_gamegui_004025E4,
-                               (char *) D_gamegui_004025F0, (char *) D_gamegui_004025FC,
-                               (char *) D_gamegui_00402608, (char *) D_gamegui_00402614,
-                               (char *) D_gamegui_00402620, (char *) D_gamegui_0040262C,
-                               (char *) D_gamegui_00402638, (char *) D_gamegui_00402644,
-                               (char *) D_gamegui_0040264C, (char *) D_gamegui_00402658,
-                               (char *) D_gamegui_00402664, (char *) D_gamegui_00402670,
-                               (char *) D_gamegui_0040267C, (char *) D_gamegui_00402688 };
-
-char *D_gamegui_00402B60[] = { (char *) D_gamegui_0040269C, (char *) D_gamegui_004026A4,
-                               (char *) D_gamegui_004026A8 };
-
-char *D_gamegui_00402B6C[] = { (char *) D_gamegui_004026F4, (char *) D_gamegui_004026FC,
-                               (char *) D_gamegui_00402704 };
-
-char *D_gamegui_00402B78[] = { (char *) D_gamegui_00402718, (char *) D_gamegui_00402720,
-                               (char *) D_gamegui_00402724 };
-
-char *D_gamegui_00402B84[] = { (char *) D_gamegui_00402784, (char *) D_gamegui_0040278C,
-                               (char *) D_gamegui_00402798 };
-
-char *D_gamegui_00402B90[] = { (char *) D_gamegui_004027B4, (char *) D_gamegui_004027C4 };
-
-char *D_gamegui_00402B98[] = { (char *) D_gamegui_004027DC, (char *) D_gamegui_004027EC,
-                               (char *) D_gamegui_004027FC, (char *) D_gamegui_0040280C,
-                               (char *) D_gamegui_0040281C, (char *) D_gamegui_0040282C,
-                               (char *) D_gamegui_0040283C, (char *) D_gamegui_0040284C,
-                               (char *) D_gamegui_0040285C, (char *) D_gamegui_0040286C,
-                               (char *) D_gamegui_0040287C, (char *) D_gamegui_0040288C };
-
+char *sHudValuesLabel[] = { "NONE", "FONTS", "RECTS", "BOTH" };
 
 void func_gamegui_00400370(GuiMenu *menu) {
     GuiMenuOption *menuOption;
@@ -352,176 +160,244 @@ void func_gamegui_00400370(GuiMenu *menu) {
     UnkPlyrExports *player;
 
     player = uvGetLoadedModule('plyr');
+
     menuOption = gUvGuiExports->uvGuiGetMenuOption(gUvGuiExports->uvGuiNewMenuOption());
-    gUvGuiExports->uvGuiSetMenuOptionName(menuOption, D_gamegui_00402580);
+    gUvGuiExports->uvGuiSetMenuOptionName(menuOption, "dbg");
     gUvGuiExports->uvGuiAddMenuOption(menu, menuOption);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_00402584, 0x12, 1.0f, 12.0f, &gNumOpenCars,
-                                     &slider);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_00402590, 0x12, 1.0f, 7.0f, &gNumOpenTracks,
-                                     &slider);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_0040259C, 0x12, 1.0f, 9.0f, &gNumOpenMtracks,
-                                     &slider);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_004025AC, 0x12, 1.0f, 4.0f, &gNumOpenTourns,
-                                     &slider);
+
+    gMiscExports->miscCreateGuiSlider(menuOption, "open cars", 0x12, 1.0f, 12.0f, &gNumOpenCars,
+                                      &slider);
+    gMiscExports->miscCreateGuiSlider(menuOption, "open tracks", 0x12, 1.0f, 7.0f, &gNumOpenTracks,
+                                      &slider);
+    gMiscExports->miscCreateGuiSlider(menuOption, "open mtracks", 0x12, 1.0f, 9.0f, &gNumOpenMtracks,
+                                      &slider);
+    gMiscExports->miscCreateGuiSlider(menuOption, "open tourns", 0x12, 1.0f, 4.0f, &gNumOpenTourns,
+                                      &slider);
+
     D_gamegui_00402D20 = gMiscExports->miscCreateGuiSlider(
-        menuOption, D_gamegui_004025B8, 0x12, 0.0f,
+        menuOption, "play sfx", 0x12, 0.0f,
         (f32) (gUvEmitterExports->func_uvemitter_rom_004027E4() - 1), &D_gamegui_00402D10, &slider);
     gUvGuiExports->uvGuiSliderSetCallback(slider, (s32) &func_gamegui_00401AF8);
+
     gUvGuiExports->func_uvgui_rom_0040221C(
-        gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_004025C4, 0x12, 0.0f,
-                                         (f32) (gUvCmidiExports->uvaGetSeqCount() - 1),
-                                         &D_gamegui_00402D14, &slider),
+        gMiscExports->miscCreateGuiSlider(menuOption, "play midi", 0x12, 0.0f,
+                                          (f32) (gUvCmidiExports->uvaGetSeqCount() - 1),
+                                          &D_gamegui_00402D14, &slider),
         3, func_gamegui_00401D34);
-    gMiscExports->func_misc_00403BEC(menuOption, D_gamegui_004025D0, func_gamegui_004023BC);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_00402694, 2, 0, 15.0f,
-                                     &gGameSettings->debugState, &slider);
-    gUvGuiExports->uvGuiSetSliderValuesLabel(slider, (s32) &D_gamegui_00402B20);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_004026AC, 0x12, 0.0f, 2.0f,
-                                     &gGameSettings->dbgFrateDisp, &slider);
-    gUvGuiExports->uvGuiSetSliderValuesLabel(slider, (s32) &D_gamegui_00402B60);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_004026B8, 0x12, 0.0f, 1.0f,
-                                     &gGameSettings->dbgDefaultMaterialFlag, &slider);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_004026C8, 0x12, 0.0f, 1.0f,
-                                     &gGameSettings->dbgAbortMode, &slider);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_004026D4, 0x11, 0.0f, 25000.0f,
-                                     &gGameSettings->dbgPlayerLead, &slider);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_004026E0, 0x11, 0.1f, 300.0f,
-                                     &gGameSettings->dbgMxSpeed, &slider);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_004026F0, 0x12, 0.0f, 3.0f,
-                                     &gGameSettings->dbgHudState, &slider);
-    gUvGuiExports->uvGuiSetSliderValuesLabel(slider, (s32) &D_gamegui_00402B10);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_00402710, 0x12, 0.0f, 2.0f,
-                                     &gGameSettings->dbgAiDbgState, &slider);
-    gUvGuiExports->uvGuiSetSliderValuesLabel(slider, (s32) &D_gamegui_00402B6C);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_0040272C, 0x12, 0.0f, 2.0f,
-                                     &gDebugProfilingState, &slider);
-    gUvGuiExports->uvGuiSetSliderValuesLabel(slider, (s32) &D_gamegui_00402B78);
-    menuOption = gUvGuiExports->uvGuiGetMenuOption(gUvGuiExports->uvGuiNewMenuOption());
-    gUvGuiExports->uvGuiSetMenuOptionName(menuOption, D_gamegui_00402738);
-    gUvGuiExports->uvGuiAddMenuOption(menu, menuOption);
-    if (player != NULL) {
-        gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_00402740, 0x11, 0.0f, 1.0f,
-                                         player->unk28, &slider);
+
+    gMiscExports->func_misc_00403BEC(menuOption, "txtcount", func_gamegui_004023BC);
+
+    {
+        static char *sDebugValuesLabel[] = { "NONE",       "PERF BRIEF", "PERF FONT",   "PERF BARS",
+                                              "PERF TIMES", "PERF BOTH",  "PERF PRINTF", "MEM DEBUG",
+                                              "MEM VIEWER", "ZBUFFER",    "CHAN TIMES",  "CULL DEBUG",
+                                              "FREE MEM",   "ANTIALIAS",  "SFX DEBUG",   "SFX DEBUG2" };
+
+        gMiscExports->miscCreateGuiSlider(menuOption, "debug", 2, 0, 15.0f, &gGameSettings->debugState,
+                                          &slider);
+        gUvGuiExports->uvGuiSetSliderValuesLabel(slider, sDebugValuesLabel);
     }
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_0040274C, 0x11, 0.01f, 1.0f,
-                                     &gDebugOptsMinDt, &slider);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_00402754, 0x12, 0.0f, 1.0f,
-                                     &gGameSettings->dbgInfLapsFlag, &slider);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_00402760, 0x12, 1.0f, 500.0f,
-                                     &gGameSettings->dbgNumMaxTxts, &slider);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_0040276C, 2, 0, 8.0f, &gOptionsMusicVol,
-                                     &slider);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_00402774, 2, 0, 8.0f, &gOptionsSfxVol,
-                                     &slider);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_00402778, 0x12, 0.0f, 1.0f,
-                                     &gGameSettings->dbgSuspensionFlag, &slider);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_004027A0, 0x12, 0.0f, 2.0f,
-                                     &gGameSettings->dbgTileSort, &slider);
-    gUvGuiExports->uvGuiSetSliderValuesLabel(slider, (s32) &D_gamegui_00402B84);
-    gMiscExports->func_misc_00403BEC(menuOption, D_gamegui_004027AC, func_gamegui_0040219C);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_004027D0, 0x12, 0.0f, 1.0f,
-                                     &gGameSettings->dbgOptsRecordIntro, &slider);
-    gUvGuiExports->uvGuiSetSliderValuesLabel(slider, (s32) &D_gamegui_00402B90);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_00402898, 0x12, 0.0f, 11.0f,
-                                     &gDebugOptsCarSelect, &slider);
-    gUvGuiExports->uvGuiSetSliderValuesLabel(slider, (s32) &D_gamegui_00402B98);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_0040289C, 0x12, 0.0f, 1.0f,
-                                     &gGameSettings->dbgOptsCarShadow, &slider);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_004028A4, 0x12, 0.0f, 1.0f,
-                                     &gGameSettings->dbgOptsLosCheckOff, &slider);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_004028B0, 0x12, 0.0f, 1.0f,
-                                     &gGameSettings->dbgOptsVelCam, &slider);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_004028B8, 0x12, 0.0f, 1.0f,
-                                     &gGameSettings->dbgOptsDrawingOff, &slider);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_004028C4, 0x12, 0.0f, 1.0f,
-                                     &gGameSettings->dbgOptsGlare, &slider);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_004028CC, 0x12, 0.0f, 4.0f,
-                                     &gGameSettings->dbgOptsFrameRate, &slider);
-    gUvGuiExports->uvGuiSetSliderValuesLabel(slider, (s32) &D_gamegui_00402AFC);
+
+    {
+        static char *sFrateDisValuesLabel[] = { "NONE", "HZ", "ALL" };
+
+        gMiscExports->miscCreateGuiSlider(menuOption, "frate disp", 0x12, 0.0f, 2.0f,
+                                          &gGameSettings->dbgFrateDisp, &slider);
+        gUvGuiExports->uvGuiSetSliderValuesLabel(slider, sFrateDisValuesLabel);
+    }
+
+    gMiscExports->miscCreateGuiSlider(menuOption, "defaultmaterial", 0x12, 0.0f, 1.0f,
+                                      &gGameSettings->dbgDefaultMaterialFlag, &slider);
+    gMiscExports->miscCreateGuiSlider(menuOption, "abort mode", 0x12, 0.0f, 1.0f,
+                                      &gGameSettings->dbgAbortMode, &slider);
+    gMiscExports->miscCreateGuiSlider(menuOption, "plyr lead", 0x11, 0.0f, 25000.0f,
+                                      &gGameSettings->dbgPlayerLead, &slider);
+    gMiscExports->miscCreateGuiSlider(menuOption, "dbg mx speed", 0x11, 0.1f, 300.0f,
+                                      &gGameSettings->dbgMxSpeed, &slider);
+
+    gMiscExports->miscCreateGuiSlider(menuOption, "hud", 0x12, 0.0f, 3.0f, &gGameSettings->dbgHudState,
+                                      &slider);
+    gUvGuiExports->uvGuiSetSliderValuesLabel(slider, sHudValuesLabel);
+
+    {
+        static char *sAiDebugValuesLabel[] = { "NONE", "CUR CAR", "ALL CARS" };
+
+        gMiscExports->miscCreateGuiSlider(menuOption, "ai dbg", 0x12, 0.0f, 2.0f,
+                                          &gGameSettings->dbgAiDbgState, &slider);
+        gUvGuiExports->uvGuiSetSliderValuesLabel(slider, sAiDebugValuesLabel);
+    }
+
+    {
+        static char *sProfilingValuesLabel[] = { "NONE", "INT", "NON INT" };
+
+        gMiscExports->miscCreateGuiSlider(menuOption, "profiling", 0x12, 0.0f, 2.0f,
+                                          &gDebugProfilingState, &slider);
+        gUvGuiExports->uvGuiSetSliderValuesLabel(slider, sProfilingValuesLabel);
+    }
     menuOption = gUvGuiExports->uvGuiGetMenuOption(gUvGuiExports->uvGuiNewMenuOption());
-    gUvGuiExports->uvGuiSetMenuOptionName(menuOption, D_gamegui_004028D8);
+    gUvGuiExports->uvGuiSetMenuOptionName(menuOption, "opts");
     gUvGuiExports->uvGuiAddMenuOption(menu, menuOption);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_004028E0, 0x12, 0, 1,
-                                     &gGameSettings->dbgDispMasks, &slider);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_004028E8, 0x12, 0.0f, 1.0f,
-                                     &gGameSettings->dbgDispViGamma, &slider);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_004028F4, 0x12, 0.0f, 1.0f,
-                                     &gGameSettings->dbgDispViGamDith, &slider);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_00402900, 0x12, 0.0f, 1.0f,
-                                     &gGameSettings->dbgDispViDivot, &slider);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_0040290C, 0x12, 0.0f, 1.0f,
-                                     &gGameSettings->dbgDispViDither, &slider);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_00402918, 0x12, 0.0f, 1.0f,
-                                     &gGameSettings->dbgDispAntialias, &slider);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_00402924, 0x12, 0.0f, 3.0f,
-                                     &gGameSettings->dbgDispTxtFilter, &slider);
-    gUvGuiExports->uvGuiSetSliderValuesLabel(slider, (s32) &D_gamegui_00402AC0);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_00402930, 0x12, 0.0f, 2.0f,
-                                     &gGameSettings->dbgDispTxtPersp, &slider);
-    gUvGuiExports->uvGuiSetSliderValuesLabel(slider, (s32) &D_gamegui_00402AD0);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_0040293C, 0x12, 0.0f, 3.0f,
-                                     &gGameSettings->dbgDispTxtDetail, &slider);
-    gUvGuiExports->uvGuiSetSliderValuesLabel(slider, (s32) &D_gamegui_00402ADC);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_00402948, 0x12, 0.0f, 3.0f,
-                                     &gGameSettings->dbgDispMipmap, &slider);
-    gUvGuiExports->uvGuiSetSliderValuesLabel(slider, (s32) &D_gamegui_00402AEC);
-    D_gamegui_00402D18 = gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_00402950, 2, 0.0f, 2.0f,
-                                                          &D_gamegui_00402AB0, &slider);
-    D_gamegui_00402D1C = gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_00402958, 2, 0.0f, 2.0f,
-                                                          &D_gamegui_00402AB4, &slider);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_00402960, 0x11, -1.0f, 1.0f,
-                                     &D_gamegui_00402ABC, &slider);
+
+    if (player != NULL) {
+        gMiscExports->miscCreateGuiSlider(menuOption, "speed scale", 0x11, 0.0f, 1.0f, player->unk28,
+                                          &slider);
+    }
+
+    gMiscExports->miscCreateGuiSlider(menuOption, "mindt", 0x11, 0.01f, 1.0f, &gDebugOptsMinDt,
+                                      &slider);
+    gMiscExports->miscCreateGuiSlider(menuOption, "inf laps", 0x12, 0.0f, 1.0f,
+                                      &gGameSettings->dbgInfLapsFlag, &slider);
+    gMiscExports->miscCreateGuiSlider(menuOption, "max txts", 0x12, 1.0f, 500.0f,
+                                      &gGameSettings->dbgNumMaxTxts, &slider);
+    gMiscExports->miscCreateGuiSlider(menuOption, "music", 2, 0, 8.0f, &gOptionsMusicVol, &slider);
+    gMiscExports->miscCreateGuiSlider(menuOption, "sfx", 2, 0, 8.0f, &gOptionsSfxVol, &slider);
+    gMiscExports->miscCreateGuiSlider(menuOption, "suspension", 0x12, 0.0f, 1.0f,
+                                      &gGameSettings->dbgSuspensionFlag, &slider);
+
+    {
+        static char *sTileSortValuesLabel[] = { "NONE", "TRANSPARENT", "OPAQUE" };
+
+        gMiscExports->miscCreateGuiSlider(menuOption, "tile sort", 0x12, 0.0f, 2.0f,
+                                          &gGameSettings->dbgTileSort, &slider);
+        gUvGuiExports->uvGuiSetSliderValuesLabel(slider, sTileSortValuesLabel);
+    }
+
+    gMiscExports->func_misc_00403BEC(menuOption, "replay", func_gamegui_0040219C);
+
+    {
+        static char *sRecordIntoValuesLabel[] = { "RECORDER OFF", "RECORDER ON" };
+
+        gMiscExports->miscCreateGuiSlider(menuOption, "recordintro", 0x12, 0.0f, 1.0f,
+                                          &gGameSettings->dbgOptsRecordIntro, &slider);
+        gUvGuiExports->uvGuiSetSliderValuesLabel(slider, sRecordIntoValuesLabel);
+    }
+
+    {
+        static char *sCarValuesLabel[] = { "CAR CLASS C 1", "CAR CLASS C 2", "CAR CLASS C 3",
+                                              "CAR CLASS B 4", "CAR CLASS B 5", "CAR CLASS B 6",
+                                              "CAR CLASS A 7", "CAR CLASS A 8", "CAR CLASS A 9",
+                                              "CAR BONUS 10",  "CAR BONUS 11",  "BATTLE CAR" };
+        gMiscExports->miscCreateGuiSlider(menuOption, "car", 0x12, 0.0f, 11.0f, &gDebugOptsCarSelect,
+                                          &slider);
+        gUvGuiExports->uvGuiSetSliderValuesLabel(slider, sCarValuesLabel);
+    }
+
+    gMiscExports->miscCreateGuiSlider(menuOption, "shadow", 0x12, 0.0f, 1.0f,
+                                      &gGameSettings->dbgOptsCarShadow, &slider);
+    gMiscExports->miscCreateGuiSlider(menuOption, "loscheckoff", 0x12, 0.0f, 1.0f,
+                                      &gGameSettings->dbgOptsLosCheckOff, &slider);
+    gMiscExports->miscCreateGuiSlider(menuOption, "vel cam", 0x12, 0.0f, 1.0f,
+                                      &gGameSettings->dbgOptsVelCam, &slider);
+    gMiscExports->miscCreateGuiSlider(menuOption, "drawingoff", 0x12, 0.0f, 1.0f,
+                                      &gGameSettings->dbgOptsDrawingOff, &slider);
+    gMiscExports->miscCreateGuiSlider(menuOption, "glare", 0x12, 0.0f, 1.0f,
+                                      &gGameSettings->dbgOptsGlare, &slider);
+    gMiscExports->miscCreateGuiSlider(menuOption, "framerate", 0x12, 0.0f, 4.0f,
+                                      &gGameSettings->dbgOptsFrameRate, &slider);
+    gUvGuiExports->uvGuiSetSliderValuesLabel(slider, sFramerateValuesLabel);
+
     menuOption = gUvGuiExports->uvGuiGetMenuOption(gUvGuiExports->uvGuiNewMenuOption());
-    gUvGuiExports->uvGuiSetMenuOptionName(menuOption, D_gamegui_0040296C);
+    gUvGuiExports->uvGuiSetMenuOptionName(menuOption, "disp");
     gUvGuiExports->uvGuiAddMenuOption(menu, menuOption);
-    gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_00402974, 0x12, 0.0f, 1.0f,
-                                     &gGameSettings->dbgDisableGoodFramera, &slider);
-    gMiscExports->func_misc_00403BEC(menuOption, D_gamegui_00402984, func_gamegui_00401D94);
-    gMiscExports->func_misc_00403BEC(menuOption, D_gamegui_0040298C, func_gamegui_00401DC4);
-    gMiscExports->func_misc_00403BEC(menuOption, D_gamegui_00402994, func_gamegui_00401DF4);
+
+    gMiscExports->miscCreateGuiSlider(menuOption, "masks", 0x12, 0, 1, &gGameSettings->dbgDispMasks,
+                                      &slider);
+    gMiscExports->miscCreateGuiSlider(menuOption, "vi gamma", 0x12, 0.0f, 1.0f,
+                                      &gGameSettings->dbgDispViGamma, &slider);
+    gMiscExports->miscCreateGuiSlider(menuOption, "vi gamdith", 0x12, 0.0f, 1.0f,
+                                      &gGameSettings->dbgDispViGamDith, &slider);
+    gMiscExports->miscCreateGuiSlider(menuOption, "vi divot", 0x12, 0.0f, 1.0f,
+                                      &gGameSettings->dbgDispViDivot, &slider);
+    gMiscExports->miscCreateGuiSlider(menuOption, "vi dither", 0x12, 0.0f, 1.0f,
+                                      &gGameSettings->dbgDispViDither, &slider);
+    gMiscExports->miscCreateGuiSlider(menuOption, "antialias", 0x12, 0.0f, 1.0f,
+                                      &gGameSettings->dbgDispAntialias, &slider);
+
+    gMiscExports->miscCreateGuiSlider(menuOption, "txtfilter", 0x12, 0.0f, 3.0f,
+                                      &gGameSettings->dbgDispTxtFilter, &slider);
+    gUvGuiExports->uvGuiSetSliderValuesLabel(slider, sTextureFilterValuesLabel);
+
+    gMiscExports->miscCreateGuiSlider(menuOption, "txtpersp", 0x12, 0.0f, 2.0f,
+                                      &gGameSettings->dbgDispTxtPersp, &slider);
+    gUvGuiExports->uvGuiSetSliderValuesLabel(slider, sTexturePerspValuesLabel);
+
+    gMiscExports->miscCreateGuiSlider(menuOption, "txtdetail", 0x12, 0.0f, 3.0f,
+                                      &gGameSettings->dbgDispTxtDetail, &slider);
+    gUvGuiExports->uvGuiSetSliderValuesLabel(slider, sTextureDetailValuesLabel);
+
+    gMiscExports->miscCreateGuiSlider(menuOption, "mipmap", 0x12, 0.0f, 3.0f,
+                                      &gGameSettings->dbgDispMipmap, &slider);
+    gUvGuiExports->uvGuiSetSliderValuesLabel(slider, sMipmapValuesLabel);
+
+    D_gamegui_00402D18 = gMiscExports->miscCreateGuiSlider(menuOption, "x scale", 2, 0.0f, 2.0f,
+                                                           &D_gamegui_00402AB0, &slider);
+    D_gamegui_00402D1C = gMiscExports->miscCreateGuiSlider(menuOption, "y scale", 2, 0.0f, 2.0f,
+                                                           &D_gamegui_00402AB4, &slider);
+    gMiscExports->miscCreateGuiSlider(menuOption, "brightness", 0x11, -1.0f, 1.0f, &D_gamegui_00402ABC,
+                                      &slider);
+
+    menuOption = gUvGuiExports->uvGuiGetMenuOption(gUvGuiExports->uvGuiNewMenuOption());
+    gUvGuiExports->uvGuiSetMenuOptionName(menuOption, "dsbl");
+    gUvGuiExports->uvGuiAddMenuOption(menu, menuOption);
+
+    gMiscExports->miscCreateGuiSlider(menuOption, "good framerate", 0x12, 0.0f, 1.0f,
+                                      &gGameSettings->dbgDisableGoodFramera, &slider);
+    gMiscExports->func_misc_00403BEC(menuOption, "no midi", func_gamegui_00401D94);
+    gMiscExports->func_misc_00403BEC(menuOption, "no sfx", func_gamegui_00401DC4);
+    gMiscExports->func_misc_00403BEC(menuOption, "no snd", func_gamegui_00401DF4);
+
     if (gUvPfxExports != NULL) {
-        gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_0040299C, 0x12, 0.0f, 1.0f,
-                                         gUvPfxExports->sNoParticlesFlag, &slider);
+        gMiscExports->miscCreateGuiSlider(menuOption, "no particles", 0x12, 0.0f, 1.0f,
+                                          gUvPfxExports->sNoParticlesFlag, &slider);
     }
+
     if (gUvDobjExports != NULL) {
-        gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_004029AC, 0x12, 0.0f, 1.0f,
-                                         gUvDobjExports->sNoDobjsFlag, &slider);
+        gMiscExports->miscCreateGuiSlider(menuOption, "no dobjs", 0x12, 0.0f, 1.0f,
+                                          gUvDobjExports->sNoDobjsFlag, &slider);
     }
+
     if (gUvEnvExports != NULL) {
-        gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_004029B8, 0x12, 0.0f, 1.0f,
-                                         gUvEnvExports->unk28, &slider);
-        gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_004029C0, 0x12, 0.0f, 1.0f,
-                                         gUvEnvExports->unk2C, &slider);
+        gMiscExports->miscCreateGuiSlider(menuOption, "no fog", 0x12, 0.0f, 1.0f, gUvEnvExports->unk28,
+                                          &slider);
+        gMiscExports->miscCreateGuiSlider(menuOption, "no envdraw", 0x12, 0.0f, 1.0f,
+                                          gUvEnvExports->unk2C, &slider);
     }
+
     if (gUvTerraExports != NULL) {
-        gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_004029CC, 0x12, 0.0f, 1.0f,
-                                         gUvTerraExports->sNoSobjsFlag, &slider);
-        gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_004029D8, 0x12, 0.0f, 1.0f,
-                                         gUvTerraExports->sNoTobjsFlag, &slider);
+        gMiscExports->miscCreateGuiSlider(menuOption, "no sobjs", 0x12, 0.0f, 1.0f,
+                                          gUvTerraExports->sNoSobjsFlag, &slider);
+        gMiscExports->miscCreateGuiSlider(menuOption, "no tobjs", 0x12, 0.0f, 1.0f,
+                                          gUvTerraExports->sNoTobjsFlag, &slider);
     }
+
     if (gUvGfxStateExports != NULL) {
-        gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_004029E4, 0x12, 0.0f, 1.0f,
-                                         gUvGfxStateExports->unk78, &slider);
+        gMiscExports->miscCreateGuiSlider(menuOption, "no transp", 0x12, 0.0f, 1.0f,
+                                          gUvGfxStateExports->unk78, &slider);
     }
+
     if (gSkidExports != NULL) {
-        gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_004029F0, 0x12, 0.0f, 1.0f,
-                                         gSkidExports->unk14, &slider);
+        gMiscExports->miscCreateGuiSlider(menuOption, "no skid", 0x12, 0.0f, 1.0f, gSkidExports->unk14,
+                                          &slider);
     }
+
     if (gRainExports != NULL) {
-        gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_004029F8, 0x12, 0.0f, 1.0f,
-                                         gRainExports->unk24, &slider);
+        gMiscExports->miscCreateGuiSlider(menuOption, "no rain", 0x12, 0.0f, 1.0f, gRainExports->unk24,
+                                          &slider);
     }
+
     if (gScrnExports != NULL) {
-        gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_00402A00, 0x12, 0.0f, 1.0f,
-                                         gScrnExports->unk1C, &slider);
+        gMiscExports->miscCreateGuiSlider(menuOption, "no brdr", 0x12, 0.0f, 1.0f, gScrnExports->unk1C,
+                                          &slider);
     }
+
     if (player != NULL) {
-        gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_00402A08, 0x12, 0.0f, 1.0f,
-                                         player->unk24, &slider);
+        gMiscExports->miscCreateGuiSlider(menuOption, "no hud", 0x12, 0.0f, 1.0f, player->unk24,
+                                          &slider);
     }
+
     if (gFlagExports != NULL) {
-        gMiscExports->miscCreateGuiSlider(menuOption, D_gamegui_00402A10, 0x12, 0.0f, 1.0f,
-                                         gFlagExports->unk18, &slider);
+        gMiscExports->miscCreateGuiSlider(menuOption, "no flag", 0x12, 0.0f, 1.0f, gFlagExports->unk18,
+                                          &slider);
     }
 }
 
@@ -529,23 +405,21 @@ void func_gamegui_004014F8(GuiMenu *menu) {
     GuiMenuOption *menuOption;
 
     menuOption = gUvGuiExports->uvGuiGetMenuOption(gUvGuiExports->uvGuiNewMenuOption());
-    gUvGuiExports->uvGuiSetMenuOptionName(menuOption, D_gamegui_00402A18);
+    gUvGuiExports->uvGuiSetMenuOptionName(menuOption, "tools");
     gUvGuiExports->uvGuiAddMenuOption(menu, menuOption);
-    D_gamegui_00402D24 =
-        gMiscExports->func_misc_00403BEC(menuOption, D_gamegui_00402A20, func_gamegui_0040203C);
-    D_gamegui_00402D28 =
-        gMiscExports->func_misc_00403BEC(menuOption, D_gamegui_00402A28, func_gamegui_0040203C);
-    gMiscExports->func_misc_00403BEC(menuOption, D_gamegui_00402A30, func_gamegui_00402074);
-    gMiscExports->func_misc_00403BEC(menuOption, D_gamegui_00402A34, func_gamegui_004020DC);
-    gMiscExports->func_misc_00403BEC(menuOption, D_gamegui_00402A3C, func_gamegui_0040209C);
-    gMiscExports->func_misc_00403BEC(menuOption, D_gamegui_00402A44, func_gamegui_004020BC);
-    gMiscExports->func_misc_00403BEC(menuOption, D_gamegui_00402A4C, func_gamegui_00402110);
-    gMiscExports->func_misc_00403BEC(menuOption, D_gamegui_00402A54, func_gamegui_00402130);
-    gMiscExports->func_misc_00403BEC(menuOption, D_gamegui_00402A60, func_gamegui_00402088);
-    gMiscExports->func_misc_00403BEC(menuOption, D_gamegui_00402A68, func_gamegui_00402144);
-    gMiscExports->func_misc_00403BEC(menuOption, D_gamegui_00402A78, func_gamegui_00402158);
-    gMiscExports->func_misc_00403BEC(menuOption, D_gamegui_00402A84, func_gamegui_0040216C);
-    gMiscExports->func_misc_00403BEC(menuOption, D_gamegui_00402A90, func_gamegui_00402180);
+    D_gamegui_00402D24 = gMiscExports->func_misc_00403BEC(menuOption, "models", func_gamegui_0040203C);
+    D_gamegui_00402D28 = gMiscExports->func_misc_00403BEC(menuOption, "cars", func_gamegui_0040203C);
+    gMiscExports->func_misc_00403BEC(menuOption, "ufo", func_gamegui_00402074);
+    gMiscExports->func_misc_00403BEC(menuOption, "intro", func_gamegui_004020DC);
+    gMiscExports->func_misc_00403BEC(menuOption, "demo", func_gamegui_0040209C);
+    gMiscExports->func_misc_00403BEC(menuOption, "credits", func_gamegui_004020BC);
+    gMiscExports->func_misc_00403BEC(menuOption, "victory", func_gamegui_00402110);
+    gMiscExports->func_misc_00403BEC(menuOption, "taskedit", func_gamegui_00402130);
+    gMiscExports->func_misc_00403BEC(menuOption, "aiedit", func_gamegui_00402088);
+    gMiscExports->func_misc_00403BEC(menuOption, "texture view", func_gamegui_00402144);
+    gMiscExports->func_misc_00403BEC(menuOption, "color bars", func_gamegui_00402158);
+    gMiscExports->func_misc_00403BEC(menuOption, "selection", func_gamegui_0040216C);
+    gMiscExports->func_misc_00403BEC(menuOption, "prof car", func_gamegui_00402180);
 }
 
 void func_gamegui_00401748(void) {
@@ -628,8 +502,8 @@ void func_gamegui_00401748(void) {
         }
     }
     if (D_gamegui_00402C68.unk0 != 0) {
-            gUvGuiExports->func_uvgui_rom_004016A0(&D_gamegui_00402C68.gui, 1);
-            gUvGuiExports->func_uvgui_rom_00401290(&D_gamegui_00402C68.gui);
+        gUvGuiExports->func_uvgui_rom_004016A0(&D_gamegui_00402C68.gui, 1);
+        gUvGuiExports->func_uvgui_rom_00401290(&D_gamegui_00402C68.gui);
     }
 }
 
@@ -688,18 +562,17 @@ u32 sAlphaDitherTypeTable[4] = { G_AD_NOTPATTERN, G_AD_PATTERN, G_AD_NOISE, G_AD
 s32 s[] = { 0xFFFFFFFF, 0,          0x3000,     0x2000,     0xFFFFFFFF, 0,
             0x80000,    0xFFFFFFFF, 0,          0x20000,    0x40000,    0xFFFFFFFF,
             0xFC26A004, 0xFC887E04, 0xFC887E04, 0xFFFFFFFF, 0x1F1093FF, 0x8810F3FF,
-            0x8810F3FF, 0xFFFFFFFF, 0x10000,    0x10000, 0 };
+            0x8810F3FF, 0xFFFFFFFF, 0x10000,    0x10000,    0 };
 
 s32 D_gamegui_00402C50[] = { 0x002C0000, __entrypoint_func_gamegui_400000 };
 
-void func_gamegui_00401D34(GuiMenuItem* arg0) {
-    GuiSlider* slider = arg0->slider;
+void func_gamegui_00401D34(GuiMenuItem *arg0) {
+    GuiSlider *slider = arg0->slider;
     if (slider->state != 1) {
-        gSndExports->sndSetMusic((u16)D_gamegui_00402D14);
+        gSndExports->sndSetMusic((u16) D_gamegui_00402D14);
         gSndExports->sndSetMusicState(0U);
     }
 }
-
 
 void func_gamegui_00401D94(void *arg0) {
     gUvCmidiExports->uvaSeqStop();
