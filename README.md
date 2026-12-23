@@ -112,4 +112,6 @@ build/beetleadventurerac.us.z64: FAILED
 
 This means that something is wrong with the ROM's contents. Either the base files are incorrect due to a bad ROM, or some of the code is not matching.
 
+## In memoriam
 
+This decomp is dedicated to the memories of Scott Blackwood and Phil Western.
